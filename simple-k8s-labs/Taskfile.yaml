@@ -1,0 +1,22 @@
+version: '3'
+env:
+  TaskInfo: "Create"
+
+tasks:
+  build:
+    cmds:
+      - kind create cluster --name=simple-cluster --config simple-cluster.yaml
+      - kind create cluster --name=simple-cluster-2 --config simple-cluster-2.yaml
+  destroy:
+    cmds:
+      - kind delete cluster --name simple-cluster
+      - kind delete cluster --name simple-cluster-2
+  lab:
+    cmds:
+      - echo "poc lab commands"
+      - kind export kubeconfig --name simple-cluster --kubeconfig ./simple-cluster.conf
+      - kind export kubeconfig --name simple-cluster-2 --kubeconfig ./simple-cluster-2.conf
+
+  test:
+    cmds:
+      - echo "tests commmands"
